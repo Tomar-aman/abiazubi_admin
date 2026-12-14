@@ -36,7 +36,7 @@ export default function RichText({ value, onChange }: { value: string; onChange:
 
   return (
     <Box className="rte" sx={{ border: "1px solid #CBD5E0", borderRadius: 2, overflow: "hidden", "&:focus-within": { borderColor: "#0096A4", boxShadow: "0 0 0 1px #0096A4" } }}>
-      <Box sx={{ display: "flex", gap: 0.3, p: 0.8, borderBottom: "1px solid #E2E8F0", bgcolor: "#F7FAFC", flexWrap: "wrap" }}>
+      <Box sx={{ display: "flex", gap: 0.3, p: 0.8, borderBottom: "1px solid #E9EDF3", bgcolor: "#F7FAFC", flexWrap: "wrap" }}>
         <B title={t("Bold")} on={() => editor?.chain().focus().toggleBold().run()} active={editor?.isActive("bold")}><FormatBold fontSize="small" /></B>
         <B title={t("Italic")} on={() => editor?.chain().focus().toggleItalic().run()} active={editor?.isActive("italic")}><FormatItalic fontSize="small" /></B>
         <B title={t("Underline")} on={() => editor?.chain().focus().toggleUnderline().run()} active={editor?.isActive("underline")}><FormatUnderlined fontSize="small" /></B>

@@ -1,7 +1,7 @@
 export type Status = "active" | "inactive";
 export interface StoredFile { url: string; name: string; size?: number; mimeType?: string }
 export interface Named { _id: string; name: string }
-export interface MasterData extends Named { status: Status; usage?: number; createdAt: string; updatedAt: string; deletedAt?: string | null }
+export interface MasterData extends Named { zip?: string; status: Status; usage?: number; createdAt: string; updatedAt: string; deletedAt?: string | null }
 export interface Company {
   _id: string; name: string; logo?: StoredFile | null; industry?: Named | null; cities: Named[]; status: Status;
   email: string; phone: string; mobile: string; website: string; address: { street: string; zip: string; city: string };
@@ -11,7 +11,7 @@ export interface Company {
 }
 export interface Job {
   _id: string; title: string; company: { _id: string; name: string; logo?: StoredFile | null; status: Status }; jobTypes: Named[]; status: Status;
-  applicationEmail: string; description: string; images: StoredFile[]; documents: StoredFile[];
+  applicationEmail: string; phone: string; website: string; description: string; images: StoredFile[]; documents: StoredFile[];
   createdAt: string; updatedAt: string; deletedAt?: string | null;
 }
 export interface User {

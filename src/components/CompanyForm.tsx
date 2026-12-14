@@ -83,7 +83,7 @@ export default function CompanyForm({ id, mine }: { id?: string; mine?: boolean 
   return (
     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "minmax(0,1fr) 340px" }, gap: 3, alignItems: "start" }}>
       <Box sx={{ display: "grid", gap: 3 }}>
-        <FormCard title={t("General")} icon={<Business />}>
+        <FormCard title={t("Company details")} icon={<Business />}>
           <Box sx={{ display: "grid", gap: 2.2 }}>
             <LogoField value={f.logo} onChange={v => set("logo", v)} fallback={initials(f.name)} />
             <TextField label={t("Company name")} required value={f.name} onChange={ev => set("name", ev.target.value)} {...e("name")} />

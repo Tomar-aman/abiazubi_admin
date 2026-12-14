@@ -20,8 +20,8 @@ export function NotifyProvider({ children }: { children: React.ReactNode }) {
   return (
     <NotifyContext.Provider value={{ notify, confirm }}>
       {children}
-      <Snackbar key={snack?.key} open={!!snack} autoHideDuration={4000} onClose={() => setSnack(null)} anchorOrigin={{ vertical: "bottom", horizontal: "right" }}>
-        <Alert severity={snack?.kind || "success"} variant="filled" onClose={() => setSnack(null)} sx={{ minWidth: 280 }}>{snack?.msg}</Alert>
+      <Snackbar key={snack?.key} open={!!snack} autoHideDuration={5000} onClose={(_, reason) => reason !== "clickaway" && setSnack(null)} anchorOrigin={{ vertical: "top", horizontal: "center" }} sx={{ top: { xs: 16, sm: 20 } }}>
+        <Alert severity={snack?.kind || "success"} variant="filled" onClose={() => setSnack(null)} sx={{ minWidth: 280, borderRadius: "12px", boxShadow: "0 12px 32px -10px rgba(16,24,40,0.35)" }}>{snack?.msg}</Alert>
       </Snackbar>
       <Dialog open={!!dlg} onClose={() => close(false)} maxWidth="xs" fullWidth>
         <DialogTitle sx={{ fontWeight: 700 }}>{dlg?.title}</DialogTitle>

@@ -31,7 +31,7 @@ export function ImagesField({ value, onChange, max = 20 }: { value: StoredFile[]
     <Box>
       <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))", gap: 1.5 }}>
         {value.map((f, i) => (
-          <Box key={f.url} sx={{ position: "relative", aspectRatio: "1", borderRadius: 2, overflow: "hidden", border: "1px solid #E2E8F0", bgcolor: "#F7FAFC" }}>
+          <Box key={f.url} sx={{ position: "relative", aspectRatio: "1", borderRadius: 2, overflow: "hidden", border: "1px solid #E9EDF3", bgcolor: "#F7FAFC" }}>
             <Box component="img" src={fileUrl(f.url)} alt={f.name} sx={{ width: "100%", height: "100%", objectFit: "cover" }} />
             <IconButton size="small" onClick={() => onChange(value.filter((_, j) => j !== i))} sx={{ position: "absolute", top: 4, right: 4, bgcolor: "rgba(26,32,44,0.65)", color: "#fff", "&:hover": { bgcolor: "rgba(26,32,44,0.85)" } }}><Close sx={{ fontSize: 16 }} /></IconButton>
           </Box>

@@ -12,19 +12,16 @@ import { initials } from "@/lib/format";
 import { BRAND } from "@/theme";
 
 const W = 260;
-type Item = { href: string; label: string; icon: React.ReactNode } | { section: string };
+type Item = { href: string; label: string; icon: React.ReactNode };
 
 const SUPER: Item[] = [
   { href: "/dashboard", label: "Dashboard", icon: <Dashboard /> },
-  { section: "Management" },
   { href: "/accounts", label: "Company accounts", icon: <Badge /> },
   { href: "/companies", label: "Companies", icon: <Business /> },
   { href: "/jobs", label: "Jobs", icon: <Work /> },
-  { section: "Master data" },
   { href: "/job-types", label: "Job types", icon: <Label /> },
   { href: "/industries", label: "Industries", icon: <Factory /> },
   { href: "/cities", label: "Cities", icon: <LocationCity /> },
-  { section: "System" },
   { href: "/admins", label: "Admins", icon: <AdminPanelSettings /> },
   { href: "/settings", label: "Settings", icon: <Settings /> },
 ];
@@ -33,7 +30,7 @@ const COMPANY: Item[] = [
   { href: "/jobs", label: "My jobs", icon: <Work /> },
   { href: "/settings", label: "Settings", icon: <Settings /> },
 ];
-const allowed = (items: Item[], path: string) => items.some(i => "href" in i && (path === i.href || path.startsWith(i.href + "/")));
+const allowed = (items: Item[], path: string) => items.some(i => (path === i.href || path.startsWith(i.href + "/")));
 
 export default function PanelLayout({ children }: { children: React.ReactNode }) {
   const { user, loading, logout } = useAuth();
@@ -58,28 +55,27 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
   const nav = (
     <Box sx={{ height: "100%", display: "flex", flexDirection: "column", background: `linear-gradient(180deg, ${BRAND.tealDark}, #00444C)`, color: "#fff" }}>
       <Box sx={{ px: 3, py: 2.6 }}><Logo light size={22} /></Box>
-      <List sx={{ px: 1.5, flex: 1, overflowY: "auto" }}>
-        {items.map((it, i) =>
-          "section" in it ? (
-            <Typography key={i} sx={{ px: 1.5, pt: 2, pb: 0.8, fontSize: 11, fontWeight: 700, letterSpacing: 0.8, textTransform: "uppercase", opacity: 0.55 }}>{t(it.section)}</Typography>
-          ) : (
-            <ListItemButton
-              key={it.href}
-              component={Link}
-              href={it.href}
-              onClick={() => setOpen(false)}
-              selected={path === it.href || path.startsWith(it.href + "/")}
-              sx={{
-                borderRadius: 2, mb: 0.4, color: "rgba(255,255,255,0.82)",
-                "&.Mui-selected": { bgcolor: "rgba(255,255,255,0.14)", color: "#fff", "& .MuiListItemIcon-root": { color: BRAND.orange } },
-                "&:hover": { bgcolor: "rgba(255,255,255,0.08)" },
-              }}
-            >
-              <ListItemIcon sx={{ minWidth: 38, color: "inherit" }}>{it.icon}</ListItemIcon>
-              <ListItemText primary={t(it.label)} slotProps={{ primary: { sx: { fontSize: 14, fontWeight: 600 } } }} />
-            </ListItemButton>
-          )
-        )}
+      <List sx={{ px: 1.5, pt: 1, flex: 1, overflowY: "auto" }}>
+        {items.map(it => (
+          <ListItemButton
+            key={it.href}
+            component={Link}
+            href={it.href}
+            onClick={() => setOpen(false)}
+            selected={path === it.href || path.startsWith(it.href + "/")}
+            sx={{
+              position: "relative", borderRadius: "12px", mb: 0.5, py: 1.1, color: "rgba(255,255,255,0.72)",
+              transition: "all .2s cubic-bezier(.2,.8,.2,1)",
+              "& .MuiListItemIcon-root": { transition: "color .2s" },
+              "&::before": { content: '""', position: "absolute", left: -12, top: "22%", bottom: "22%", width: 4, borderRadius: "0 4px 4px 0", bgcolor: BRAND.orange, opacity: 0, transition: "opacity .2s" },
+              "&.Mui-selected, &.Mui-selected:hover": { bgcolor: "rgba(255,255,255,0.12)", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)", "& .MuiListItemIcon-root": { color: BRAND.orange }, "&::before": { opacity: 1 } },
+              "&:hover": { bgcolor: "rgba(255,255,255,0.06)", color: "#fff" },
+            }}
+          >
+            <ListItemIcon sx={{ minWidth: 38, color: "inherit" }}>{it.icon}</ListItemIcon>
+            <ListItemText primary={t(it.label)} slotProps={{ primary: { sx: { fontSize: 14, fontWeight: 600 } } }} />
+          </ListItemButton>
+        ))}
       </List>
       <Typography sx={{ px: 3, py: 2, fontSize: 11, opacity: 0.5 }}>UniRegional Admin</Typography>
     </Box>
@@ -95,7 +91,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
         <Drawer open={open} onClose={() => setOpen(false)} sx={{ "& .MuiDrawer-paper": { width: W, border: 0 } }}>{nav}</Drawer>
       )}
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <AppBar position="sticky" color="inherit" sx={{ bgcolor: "rgba(255,255,255,0.9)", backdropFilter: "blur(8px)", borderBottom: "1px solid #E2E8F0" }} elevation={0}>
+        <AppBar position="sticky" color="inherit" sx={{ bgcolor: "rgba(255,255,255,0.9)", backdropFilter: "blur(8px)", borderBottom: "1px solid #E9EDF3" }} elevation={0}>
           <Toolbar sx={{ gap: 1.5 }}>
             {!wide && <IconButton onClick={() => setOpen(true)} edge="start"><MenuIcon /></IconButton>}
             <Box sx={{ flex: 1 }} />

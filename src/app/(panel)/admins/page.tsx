@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import DateCell from "@/components/DateCell";
 import { Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, TextField, Typography, Alert } from "@mui/material";
 import { Add } from "@mui/icons-material";
 import PageHeader from "@/components/PageHeader";
@@ -16,11 +17,10 @@ import { api, ApiError } from "@/lib/api";
 import { useNotify } from "@/lib/notify";
 import { useAuth } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
-import { fmtDate } from "@/lib/format";
 import type { User, AdminResult } from "@/lib/types";
 
 export default function AdminsPage() {
-  const { t, lang } = useT();
+  const { t } = useT();
   const { notify } = useNotify();
   const { user: me } = useAuth();
   const L = useList<User>("/api/admins");
@@ -30,7 +30,7 @@ export default function AdminsPage() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"active" | "inactive">("active");
   const [password, setPassword] = useState("");
-  const [generate, setGenerate] = useState(true);
+  const [generate, setGenerate] = useState(false);
   const [sendEmail, setSendEmail] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -69,9 +69,9 @@ export default function AdminsPage() {
           { key: "name", label: "Name", render: r => <Box><Typography sx={{ fontWeight: 600, fontSize: 14 }}>{r.name}{r._id === me?._id && <Box component="span" sx={{ color: "text.secondary", fontWeight: 400 }}> ({t("you")})</Box>}</Typography></Box> },
           { key: "email", label: "E-mail", render: r => r.email },
           { key: "status", label: "Status", render: r => <StatusChip status={r.status} deleted={!!r.deletedAt} /> },
-          { key: "last", label: "Last login", render: r => <Typography sx={{ fontSize: 13, whiteSpace: "nowrap" }}>{fmtDate(r.lastLoginAt, lang)}</Typography> },
-          { key: "created", label: "Created", render: r => <Typography sx={{ fontSize: 13, whiteSpace: "nowrap" }}>{fmtDate(r.createdAt, lang)}</Typography> },
-          { key: "act", label: "", align: "right", render: r => <RowActions deleted={!!r.deletedAt} onEdit={() => open(r)} onDelete={r._id === me?._id ? undefined : () => ops.remove(r._id, r.name || r.email)} onRestore={() => ops.restore(r._id)} /> },
+          { key: "last", label: "Last login", render: r => <DateCell value={r.lastLoginAt} empty={t("Never")} /> },
+          { key: "created", label: "Created", render: r => <DateCell value={r.createdAt} /> },
+          { key: "act", label: "Actions", align: "right", render: r => <RowActions deleted={!!r.deletedAt} onEdit={() => open(r)} onDelete={r._id === me?._id ? undefined : () => ops.remove(r._id, r.name || r.email)} onRestore={() => ops.restore(r._id)} /> },
         ]}
       />
       <Dialog open={!!edit} onClose={() => setEdit(null)} maxWidth="sm" fullWidth>

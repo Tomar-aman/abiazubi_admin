@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import DateCell from "@/components/DateCell";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Box, Button, Chip, MenuItem, TextField, Typography } from "@mui/material";
@@ -16,11 +17,10 @@ import { useOptions } from "@/components/useOptions";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
-import { fmtDate } from "@/lib/format";
 import type { Job, Company } from "@/lib/types";
 
 export default function JobsPage() {
-  const { t, lang } = useT();
+  const { t } = useT();
   const { user } = useAuth();
   const router = useRouter();
   const isSuper = user?.role === "superadmin";
@@ -62,10 +62,10 @@ export default function JobsPage() {
             </Box>
           ) },
           ...(isSuper ? [{ key: "company", label: "Company", render: (r: Job) => <CompanyCell name={r.company?.name || "–"} logo={r.company?.logo} /> }] : []),
-          { key: "email", label: "Application e-mail", render: r => <Typography sx={{ fontSize: 13 }} noWrap>{r.applicationEmail || "–"}</Typography> },
+          { key: "email", label: "E-mail", render: r => <Typography sx={{ fontSize: 13 }} noWrap>{r.applicationEmail || "–"}</Typography> },
           { key: "status", label: "Status", render: r => <StatusChip status={r.status} deleted={!!r.deletedAt} /> },
-          { key: "updated", label: "Updated", render: r => <Typography sx={{ fontSize: 13, whiteSpace: "nowrap" }}>{fmtDate(L.trash ? r.deletedAt : r.updatedAt, lang)}</Typography> },
-          { key: "act", label: "", align: "right", render: r => (
+          { key: "updated", label: "Updated", render: r => <DateCell value={L.trash ? r.deletedAt : r.updatedAt} /> },
+          { key: "act", label: "Actions", align: "right", render: r => (
             <RowActions deleted={!!r.deletedAt} onEdit={() => router.push(`/jobs/${r._id}`)} onDelete={() => ops.remove(r._id, r.title)} onRestore={isSuper ? () => ops.restore(r._id) : undefined} />
           ) },
         ]}

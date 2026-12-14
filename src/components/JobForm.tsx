@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Autocomplete, Box, Button, CircularProgress, InputAdornment, TextField } from "@mui/material";
-import { Work, Email, Description, Image as ImageIcon, AttachFile, Save, Lock } from "@mui/icons-material";
+import { Work, ContactPhone, Description, Image as ImageIcon, AttachFile, Save, Lock } from "@mui/icons-material";
 import FormCard from "./FormCard";
 import StatusSwitch from "./StatusSwitch";
 import MultiSelect from "./MultiSelect";
@@ -16,8 +16,8 @@ import { useT } from "@/lib/i18n";
 import { fmtDate } from "@/lib/format";
 import type { Job, Named, Page, Company } from "@/lib/types";
 
-type Form = { company: Named | null; title: string; jobTypes: Named[]; status: "active" | "inactive"; applicationEmail: string; description: string; images: Job["images"]; documents: Job["documents"] };
-const empty: Form = { company: null, title: "", jobTypes: [], status: "active", applicationEmail: "", description: "", images: [], documents: [] };
+type Form = { company: Named | null; title: string; jobTypes: Named[]; status: "active" | "inactive"; applicationEmail: string; phone: string; website: string; description: string; images: Job["images"]; documents: Job["documents"] };
+const empty: Form = { company: null, title: "", jobTypes: [], status: "active", applicationEmail: "", phone: "", website: "", description: "", images: [], documents: [] };
 
 /** Company picker with server-side search (super admin). */
 function CompanyPicker({ value, onChange, error }: { value: Named | null; onChange: (v: Named | null) => void; error?: string }) {
@@ -61,7 +61,7 @@ export default function JobForm({ id }: { id?: string }) {
       return;
     }
     api<Job>(`/api/jobs/${id}`)
-      .then(j => { setMeta(j); setF({ company: { _id: j.company._id, name: j.company.name }, title: j.title, jobTypes: j.jobTypes, status: j.status, applicationEmail: j.applicationEmail, description: j.description, images: j.images, documents: j.documents }); })
+      .then(j => { setMeta(j); setF({ company: { _id: j.company._id, name: j.company.name }, title: j.title, jobTypes: j.jobTypes, status: j.status, applicationEmail: j.applicationEmail, phone: j.phone || "", website: j.website || "", description: j.description, images: j.images, documents: j.documents }); })
       .catch(e => notify(t(e.message), "error"))
       .finally(() => setLoading(false));
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -74,7 +74,7 @@ export default function JobForm({ id }: { id?: string }) {
     if (!f.title.trim()) errs.title = t("Job title is required");
     if (isSuper && !f.company) errs.company = t("Please choose a company");
     if (Object.keys(errs).length) return setErrors(errs);
-    const body: Record<string, unknown> = { title: f.title, jobTypes: f.jobTypes.map(x => x._id), status: f.status, applicationEmail: f.applicationEmail, description: f.description, images: f.images, documents: f.documents };
+    const body: Record<string, unknown> = { title: f.title, jobTypes: f.jobTypes.map(x => x._id), status: f.status, applicationEmail: f.applicationEmail, phone: f.phone, website: f.website, description: f.description, images: f.images, documents: f.documents };
     if (isSuper) body.company = f.company!._id;
     setSaving(true);
     try {
@@ -95,7 +95,7 @@ export default function JobForm({ id }: { id?: string }) {
   return (
     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "minmax(0,1fr) 340px" }, gap: 3, alignItems: "start" }}>
       <Box sx={{ display: "grid", gap: 3 }}>
-        <FormCard title={t("General")} icon={<Work />}>
+        <FormCard title={t("Job details")} icon={<Work />}>
           <Box sx={{ display: "grid", gap: 2.2 }}>
             {isSuper ? (
               <CompanyPicker value={f.company} onChange={v => set("company", v)} error={errors.company} />
@@ -107,8 +107,12 @@ export default function JobForm({ id }: { id?: string }) {
             <StatusSwitch value={f.status} onChange={v => set("status", v)} hint={t("Only active jobs are visible in the app.")} />
           </Box>
         </FormCard>
-        <FormCard title={t("Applications by e-mail")} icon={<Email />}>
-          <TextField label={t("E-mail")} type="email" value={f.applicationEmail} onChange={e => set("applicationEmail", e.target.value)} error={!!errors.applicationEmail} helperText={errors.applicationEmail} />
+        <FormCard title={t("Contact")} icon={<ContactPhone />}>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2.2 }}>
+            <TextField label={t("E-mail")} type="email" value={f.applicationEmail} onChange={e => set("applicationEmail", e.target.value)} error={!!errors.applicationEmail} helperText={errors.applicationEmail} />
+            <TextField label={t("Phone")} type="tel" value={f.phone} onChange={e => set("phone", e.target.value)} error={!!errors.phone} helperText={errors.phone} />
+            <TextField label={t("Website")} value={f.website} onChange={e => set("website", e.target.value)} placeholder="https://" error={!!errors.website} helperText={errors.website} sx={{ gridColumn: { sm: "1 / -1" } }} />
+          </Box>
         </FormCard>
         <FormCard title={t("Description")} icon={<Description />}>
           <RichText value={f.description} onChange={v => set("description", v)} />

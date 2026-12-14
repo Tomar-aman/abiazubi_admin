@@ -23,7 +23,7 @@ export default function QrCard({ companyId, name }: { companyId: string; name: s
   return (
     <FormCard title={t("QR code")} icon={<QrCode2 />}>
       <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1.5 }}>
-        {src ? <Box component="img" src={src} alt="QR" sx={{ width: 180, height: 180, borderRadius: 2, border: "1px solid #E2E8F0" }} /> : <Skeleton variant="rounded" width={180} height={180} />}
+        {src ? <Box component="img" src={src} alt="QR" sx={{ width: 180, height: 180, borderRadius: 2, border: "1px solid #E9EDF3" }} /> : <Skeleton variant="rounded" width={180} height={180} />}
         <Typography sx={{ fontSize: 12, color: "text.secondary", textAlign: "center" }}>{t("Contains the company ID. The app loads the company with it.")}</Typography>
         <Typography sx={{ fontSize: 11, fontFamily: "monospace", color: "text.secondary" }}>{companyId}</Typography>
         <Button variant="outlined" color="secondary" startIcon={<Download />} onClick={download} disabled={!src}>{t("Download PNG")}</Button>

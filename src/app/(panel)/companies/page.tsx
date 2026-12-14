@@ -1,5 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
+import DateCell from "@/components/DateCell";
 import Link from "next/link";
 import { Button, MenuItem, TextField, Typography } from "@mui/material";
 import { Add } from "@mui/icons-material";
@@ -14,11 +15,10 @@ import { useList } from "@/components/useList";
 import { useRowOps } from "@/components/useRowOps";
 import { useOptions } from "@/components/useOptions";
 import { useT } from "@/lib/i18n";
-import { fmtDate } from "@/lib/format";
 import type { Company } from "@/lib/types";
 
 export default function CompaniesPage() {
-  const { t, lang } = useT();
+  const { t } = useT();
   const router = useRouter();
   const [industry, setIndustry] = useState("");
   const [city, setCity] = useState("");
@@ -49,13 +49,13 @@ export default function CompaniesPage() {
         }
         cols={[
           { key: "name", label: "Company", render: r => <CompanyCell name={r.name} logo={r.logo} sub={r.email || r.website} /> },
-          { key: "industry", label: "Industry", render: r => r.industry?.name || "–" },
+          { key: "industry", label: "Industry", render: r => <Typography sx={{ fontSize: 14, whiteSpace: "nowrap" }}>{r.industry?.name || "–"}</Typography> },
           { key: "cities", label: "Cities", render: r => <Typography sx={{ fontSize: 14, maxWidth: 200 }} noWrap>{r.cities.map(c => c.name).join(", ") || "–"}</Typography> },
           { key: "jobs", label: "Jobs", render: r => r.jobCount ?? 0, align: "center" },
           { key: "login", label: "Login", render: r => r.account ? <Typography sx={{ fontSize: 13 }} noWrap>{r.account.email}</Typography> : <Typography sx={{ fontSize: 13, color: "text.secondary" }}>{t("No login")}</Typography> },
           { key: "status", label: "Status", render: r => <StatusChip status={r.status} deleted={!!r.deletedAt} /> },
-          { key: "updated", label: "Updated", render: r => <Typography sx={{ fontSize: 13, whiteSpace: "nowrap" }}>{fmtDate(L.trash ? r.deletedAt : r.updatedAt, lang)}</Typography> },
-          { key: "act", label: "", align: "right", render: r => (
+          { key: "updated", label: "Updated", render: r => <DateCell value={L.trash ? r.deletedAt : r.updatedAt} /> },
+          { key: "act", label: "Actions", align: "right", render: r => (
             <RowActions deleted={!!r.deletedAt} onEdit={() => router.push(`/companies/${r._id}`)} onRestore={() => ops.restore(r._id)}
               onDelete={() => ops.remove(r._id, r.name, t("The company, its jobs and its login are deleted. You can restore them together."))} />
           ) },
