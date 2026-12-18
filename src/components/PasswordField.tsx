@@ -15,7 +15,7 @@ export default function PasswordField({ startAdornment, ...props }: TextFieldPro
           startAdornment,
           endAdornment: (
             <InputAdornment position="end">
-              <IconButton size="small" onClick={() => setShow(s => !s)} edge="end" tabIndex={-1} sx={{ color: "#9AA4B2", "&:hover": { color: "#0096A4", bgcolor: "rgba(0,150,164,0.08)" } }}>
+              <IconButton size="small" onClick={() => setShow(s => !s)} edge="end" tabIndex={-1} sx={{ color: "#9AA4B2", "&:hover": { color: "#00ABC7", bgcolor: "rgba(0,171,199,0.08)" } }}>
                 {show ? <VisibilityOffOutlined sx={{ fontSize: 19 }} /> : <VisibilityOutlined sx={{ fontSize: 19 }} />}
               </IconButton>
             </InputAdornment>

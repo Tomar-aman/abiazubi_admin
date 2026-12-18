@@ -42,7 +42,7 @@ export default function ResetPage() {
               <Button type="submit" variant="contained" size="large" disabled={busy || !token}>{t("Save password")}</Button>
             </>
           )}
-          <Link href="/login" style={{ color: "#0096A4", fontWeight: 600, fontSize: 13, textAlign: "center" }}>{t("Back to login")}</Link>
+          <Link href="/login" style={{ color: "#00ABC7", fontWeight: 600, fontSize: 13, textAlign: "center" }}>{t("Back to login")}</Link>
         </Stack>
       </Box>
     </AuthShell>

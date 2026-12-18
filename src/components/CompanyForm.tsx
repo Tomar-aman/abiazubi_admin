@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Alert, Box, Button, IconButton, MenuItem, TextField, Typography, InputAdornment, CircularProgress } from "@mui/material";
 import { Business, ContactPhone, Place, Description, Image as ImageIcon, AttachFile, YouTube, Add, Delete, Lock, Save, Badge } from "@mui/icons-material";
 import FormCard from "./FormCard";
+import YouTubePreview from "./YouTubePreview";
 import StatusSwitch from "./StatusSwitch";
 import MultiSelect from "./MultiSelect";
 import RichText from "./RichText";
@@ -135,9 +136,12 @@ export default function CompanyForm({ id, mine }: { id?: string; mine?: boolean 
         <FormCard title={t("YouTube videos")} icon={<YouTube />}>
           <Box sx={{ display: "grid", gap: 1.5 }}>
             {f.videos.map((v, i) => (
-              <Box key={i} sx={{ display: "flex", gap: 1 }}>
-                <TextField value={v} placeholder="https://www.youtube.com/watch?v=…" onChange={ev => set("videos", f.videos.map((x, j) => (j === i ? ev.target.value : x)))} {...e(`videos.${i}`)} />
-                <IconButton color="error" onClick={() => set("videos", f.videos.filter((_, j) => j !== i))}><Delete /></IconButton>
+              <Box key={i} sx={{ display: "grid", gap: 1 }}>
+                <Box sx={{ display: "flex", gap: 1 }}>
+                  <TextField value={v} placeholder="https://www.youtube.com/watch?v=…" onChange={ev => set("videos", f.videos.map((x, j) => (j === i ? ev.target.value : x)))} {...e(`videos.${i}`)} />
+                  <IconButton color="error" onClick={() => set("videos", f.videos.filter((_, j) => j !== i))}><Delete /></IconButton>
+                </Box>
+                <YouTubePreview url={v} />
               </Box>
             ))}
             {f.videos.length < 10 && <Button startIcon={<Add />} color="secondary" onClick={() => set("videos", [...f.videos, ""])} sx={{ justifySelf: "start" }}>{t("Add video link")}</Button>}

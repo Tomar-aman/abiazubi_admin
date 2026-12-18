@@ -16,7 +16,7 @@ export default function RowActions({ deleted, onEdit, onDelete, onRestore, child
           width: 32, height: 32, borderRadius: "9px", color: "#64748B", bgcolor: "#fff", border: "1px solid #E9EDF3",
           transition: "all .18s cubic-bezier(.2,.8,.2,1)",
           "& svg": { fontSize: 17 },
-          "&:hover": { color: "#0096A4", borderColor: "rgba(0,150,164,0.35)", bgcolor: "rgba(0,150,164,0.06)", transform: "translateY(-1px)" },
+          "&:hover": { color: "#00ABC7", borderColor: "rgba(0,171,199,0.35)", bgcolor: "rgba(0,171,199,0.06)", transform: "translateY(-1px)" },
         },
         "& .ra-delete:hover": { color: "#E5484D", borderColor: "rgba(229,72,77,0.35)", bgcolor: "rgba(229,72,77,0.06)" },
         "& .ra-restore": { color: "#22A06B" },

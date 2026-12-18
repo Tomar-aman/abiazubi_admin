@@ -51,14 +51,14 @@ export default function JobsPage() {
               <MenuItem value="">{t("All")}</MenuItem>
               {types.map(i => <MenuItem key={i._id} value={i._id}>{i.name}</MenuItem>)}
             </TextField>
-            {company && <Chip label={company.name} onDelete={() => { setCompany(null); window.history.replaceState(null, "", "/jobs"); }} deleteIcon={<Close />} sx={{ bgcolor: "#E6F6F7", color: "#005C66" }} />}
+            {company && <Chip label={company.name} onDelete={() => { setCompany(null); window.history.replaceState(null, "", "/jobs"); }} deleteIcon={<Close />} sx={{ bgcolor: "#E5F8FB", color: "#00788C" }} />}
           </ListToolbar>
         }
         cols={[
           { key: "title", label: "Job", render: r => (
             <Box sx={{ minWidth: 0 }}>
               <Typography sx={{ fontWeight: 600, fontSize: 14 }}>{r.title}</Typography>
-              <Box sx={{ display: "flex", gap: 0.5, mt: 0.5, flexWrap: "wrap" }}>{r.jobTypes.map(x => <Chip key={x._id} label={x.name} size="small" sx={{ height: 22, fontSize: 11, bgcolor: "#E6F6F7", color: "#005C66" }} />)}</Box>
+              <Box sx={{ display: "flex", gap: 0.5, mt: 0.5, flexWrap: "wrap" }}>{r.jobTypes.map(x => <Chip key={x._id} label={x.name} size="small" sx={{ height: 22, fontSize: 11, bgcolor: "#E5F8FB", color: "#00788C" }} />)}</Box>
             </Box>
           ) },
           ...(isSuper ? [{ key: "company", label: "Company", render: (r: Job) => <CompanyCell name={r.company?.name || "–"} logo={r.company?.logo} /> }] : []),

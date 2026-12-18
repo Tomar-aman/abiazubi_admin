@@ -12,7 +12,7 @@ export default function MultiSelect({ label, options, value, onChange, required,
       multiple size="small" options={merged} value={value} disableCloseOnSelect
       getOptionLabel={o => o.name} isOptionEqualToValue={(a, b) => a._id === b._id}
       onChange={(_, v) => onChange(v)} noOptionsText={t("No options")}
-      renderValue={(vals, getItemProps) => vals.map((o, i) => { const { key, ...rest } = getItemProps({ index: i }); return <Chip key={key} {...rest} label={o.name} size="small" sx={{ bgcolor: "#E6F6F7", color: "#005C66" }} />; })}
+      renderValue={(vals, getItemProps) => vals.map((o, i) => { const { key, ...rest } = getItemProps({ index: i }); return <Chip key={key} {...rest} label={o.name} size="small" sx={{ bgcolor: "#E5F8FB", color: "#00788C" }} />; })}
       renderInput={params => <TextField {...params} label={label} required={required && !value.length} helperText={helperText} />}
     />
   );

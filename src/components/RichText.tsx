@@ -8,7 +8,7 @@ import { useT } from "@/lib/i18n";
 
 function B({ title, on, active, children }: { title: string; on: () => void; active?: boolean; children: React.ReactNode }) {
   return (
-    <Tooltip title={title}><IconButton size="small" onClick={on} sx={{ borderRadius: 1.5, color: active ? "#0096A4" : "#4A5568", bgcolor: active ? "#E6F6F7" : "transparent" }}>{children}</IconButton></Tooltip>
+    <Tooltip title={title}><IconButton size="small" onClick={on} sx={{ borderRadius: 1.5, color: active ? "#00ABC7" : "#4A5568", bgcolor: active ? "#E5F8FB" : "transparent" }}>{children}</IconButton></Tooltip>
   );
 }
 
@@ -35,7 +35,7 @@ export default function RichText({ value, onChange }: { value: string; onChange:
   };
 
   return (
-    <Box className="rte" sx={{ border: "1px solid #CBD5E0", borderRadius: 2, overflow: "hidden", "&:focus-within": { borderColor: "#0096A4", boxShadow: "0 0 0 1px #0096A4" } }}>
+    <Box className="rte" sx={{ border: "1px solid #CBD5E0", borderRadius: 2, overflow: "hidden", "&:focus-within": { borderColor: "#00ABC7", boxShadow: "0 0 0 1px #00ABC7" } }}>
       <Box sx={{ display: "flex", gap: 0.3, p: 0.8, borderBottom: "1px solid #E9EDF3", bgcolor: "#F7FAFC", flexWrap: "wrap" }}>
         <B title={t("Bold")} on={() => editor?.chain().focus().toggleBold().run()} active={editor?.isActive("bold")}><FormatBold fontSize="small" /></B>
         <B title={t("Italic")} on={() => editor?.chain().focus().toggleItalic().run()} active={editor?.isActive("italic")}><FormatItalic fontSize="small" /></B>

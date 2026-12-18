@@ -37,7 +37,7 @@ export function ImagesField({ value, onChange, max = 20 }: { value: StoredFile[]
           </Box>
         ))}
         {value.length < max && (
-          <Box onClick={() => ref.current?.click()} sx={{ aspectRatio: "1", borderRadius: 2, border: "2px dashed #9DD8DE", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 0.5, cursor: "pointer", color: "#0096A4", bgcolor: "#F2FBFC", "&:hover": { bgcolor: "#E6F6F7" } }}>
+          <Box onClick={() => ref.current?.click()} sx={{ aspectRatio: "1", borderRadius: 2, border: "2px dashed #9DD8DE", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 0.5, cursor: "pointer", color: "#00ABC7", bgcolor: "#F2FBFC", "&:hover": { bgcolor: "#E5F8FB" } }}>
             <AddPhotoAlternate /><Typography sx={{ fontSize: 12, fontWeight: 600 }}>{t("Upload")}</Typography>
           </Box>
         )}
@@ -63,7 +63,7 @@ export function LogoField({ value, onChange, fallback }: { value?: StoredFile | 
   };
   return (
     <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-      <Avatar variant="rounded" src={value ? fileUrl(value.url) : undefined} sx={{ width: 76, height: 76, bgcolor: "#0096A4", fontWeight: 800, fontSize: 22, borderRadius: 3 }}>{fallback}</Avatar>
+      <Avatar variant="rounded" src={value ? fileUrl(value.url) : undefined} sx={{ width: 76, height: 76, bgcolor: "#00ABC7", fontWeight: 800, fontSize: 22, borderRadius: 3 }}>{fallback}</Avatar>
       <Box>
         <Box sx={{ display: "flex", gap: 1 }}>
           <Button size="small" variant="outlined" color="secondary" startIcon={<CloudUpload />} onClick={() => ref.current?.click()} disabled={busy}>{t(value ? "Change logo" : "Upload logo")}</Button>

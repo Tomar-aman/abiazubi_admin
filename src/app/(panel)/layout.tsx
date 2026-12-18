@@ -3,16 +3,17 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AppBar, Avatar, Box, CircularProgress, Divider, Drawer, IconButton, List, ListItemButton, ListItemIcon, ListItemText, Menu, MenuItem, Toolbar, Typography, useMediaQuery } from "@mui/material";
-import { Dashboard, Badge, Business, Work, Label, Factory, LocationCity, AdminPanelSettings, Settings, Menu as MenuIcon, Logout, Storefront } from "@mui/icons-material";
+import { Dashboard, Badge, Business, Work, Label, Factory, LocationCity, AdminPanelSettings, Settings, Menu as MenuIcon, Logout, Storefront, ContactPhone, MarkEmailUnread, Sell, Gavel } from "@mui/icons-material";
 import Logo from "@/components/Logo";
 import LangToggle from "@/components/LangToggle";
 import { useAuth } from "@/lib/auth";
+import { api } from "@/lib/api";
 import { useT } from "@/lib/i18n";
 import { initials } from "@/lib/format";
 import { BRAND } from "@/theme";
 
 const W = 260;
-type Item = { href: string; label: string; icon: React.ReactNode };
+type Item = { href: string; label: string; icon: React.ReactNode; section?: string };
 
 const SUPER: Item[] = [
   { href: "/dashboard", label: "Dashboard", icon: <Dashboard /> },
@@ -22,8 +23,13 @@ const SUPER: Item[] = [
   { href: "/job-types", label: "Job types", icon: <Label /> },
   { href: "/industries", label: "Industries", icon: <Factory /> },
   { href: "/cities", label: "Cities", icon: <LocationCity /> },
-  { href: "/admins", label: "Admins", icon: <AdminPanelSettings /> },
-  { href: "/settings", label: "Settings", icon: <Settings /> },
+  // texts of the app screens under "Mehr" – super admin only
+  { href: "/app-screens/contact", label: "Contact page", icon: <ContactPhone />, section: "App screens" },
+  { href: "/app-screens/pricing", label: "Pricing", icon: <Sell />, section: "App screens" },
+  { href: "/app-screens/legal", label: "Legal pages", icon: <Gavel />, section: "App screens" },
+  { href: "/contact-queries", label: "Queries", icon: <MarkEmailUnread />, section: "System" },
+  { href: "/admins", label: "Admins", icon: <AdminPanelSettings />, section: "System" },
+  { href: "/settings", label: "Settings", icon: <Settings />, section: "System" },
 ];
 const COMPANY: Item[] = [
   { href: "/my-company", label: "My company", icon: <Storefront /> },
@@ -41,6 +47,16 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const items = user?.role === "superadmin" ? SUPER : COMPANY;
+  const [unread, setUnread] = useState(0);
+
+  // unread contact queries badge – refreshed on every navigation and when the queries page changes something
+  useEffect(() => {
+    if (user?.role !== "superadmin") return;
+    const load = () => api<{ count: number }>("/api/contact-queries/unread-count").then(r => setUnread(r.count)).catch(() => undefined);
+    load();
+    window.addEventListener("ur:queries", load);
+    return () => window.removeEventListener("ur:queries", load);
+  }, [user, path]);
 
   useEffect(() => {
     if (loading) return;
@@ -54,11 +70,14 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
 
   const nav = (
     <Box sx={{ height: "100%", display: "flex", flexDirection: "column", background: `linear-gradient(180deg, ${BRAND.tealDark}, #00444C)`, color: "#fff" }}>
-      <Box sx={{ px: 3, py: 2.6 }}><Logo light size={22} /></Box>
+      <Box sx={{ px: 2.5, py: 2.2 }}><Logo onDark height={48} /></Box>
       <List sx={{ px: 1.5, pt: 1, flex: 1, overflowY: "auto" }}>
-        {items.map(it => (
+        {items.map((it, i) => (
+          <Box key={it.href}>
+          {it.section && it.section !== items[i - 1]?.section && (
+            <Typography sx={{ px: 1.5, pt: 2.2, pb: 0.8, fontSize: 10.5, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>{t(it.section)}</Typography>
+          )}
           <ListItemButton
-            key={it.href}
             component={Link}
             href={it.href}
             onClick={() => setOpen(false)}
@@ -67,14 +86,18 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
               position: "relative", borderRadius: "12px", mb: 0.5, py: 1.1, color: "rgba(255,255,255,0.72)",
               transition: "all .2s cubic-bezier(.2,.8,.2,1)",
               "& .MuiListItemIcon-root": { transition: "color .2s" },
-              "&::before": { content: '""', position: "absolute", left: -12, top: "22%", bottom: "22%", width: 4, borderRadius: "0 4px 4px 0", bgcolor: BRAND.orange, opacity: 0, transition: "opacity .2s" },
-              "&.Mui-selected, &.Mui-selected:hover": { bgcolor: "rgba(255,255,255,0.12)", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)", "& .MuiListItemIcon-root": { color: BRAND.orange }, "&::before": { opacity: 1 } },
+              "&::before": { content: '""', position: "absolute", left: -12, top: "22%", bottom: "22%", width: 4, borderRadius: "0 4px 4px 0", bgcolor: BRAND.violet, opacity: 0, transition: "opacity .2s" },
+              "&.Mui-selected, &.Mui-selected:hover": { bgcolor: "rgba(255,255,255,0.12)", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)", "& .MuiListItemIcon-root": { color: BRAND.violet }, "&::before": { opacity: 1 } },
               "&:hover": { bgcolor: "rgba(255,255,255,0.06)", color: "#fff" },
             }}
           >
             <ListItemIcon sx={{ minWidth: 38, color: "inherit" }}>{it.icon}</ListItemIcon>
             <ListItemText primary={t(it.label)} slotProps={{ primary: { sx: { fontSize: 14, fontWeight: 600 } } }} />
+            {it.href === "/contact-queries" && unread > 0 && (
+              <Box component="span" sx={{ minWidth: 22, height: 22, px: 0.8, borderRadius: 11, bgcolor: BRAND.violet, color: "#fff", fontSize: 11, fontWeight: 700, display: "grid", placeItems: "center" }}>{unread > 99 ? "99+" : unread}</Box>
+            )}
           </ListItemButton>
+          </Box>
         ))}
       </List>
       <Typography sx={{ px: 3, py: 2, fontSize: 11, opacity: 0.5 }}>UniRegional Admin</Typography>

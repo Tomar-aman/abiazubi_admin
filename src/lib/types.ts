@@ -28,3 +28,14 @@ export interface DashboardData {
   recentCompanies: Pick<Company, "_id" | "name" | "status" | "logo" | "createdAt">[];
   recentJobs: { _id: string; title: string; status: Status; createdAt: string; company?: { name: string } }[];
 }
+export interface ContactPageSettings { heading: string; description: string; boxTitle: string; phone: string; timing: string; email: string; formText: string }
+export interface ContactQuery {
+  _id: string; company: string; email: string; phone: string; description: string; consent: boolean; status: "new" | "read";
+  ip?: string; userAgent?: string; readAt?: string | null; createdAt: string; updatedAt: string; deletedAt?: string | null;
+}
+export interface PricingPageSettings { heading: string; description: string }
+export interface PricingPlan {
+  _id: string; name: string; description: string; price: number; period: string; features: string[];
+  buttonText: string; buttonUrl: string; highlighted: boolean; order: number; status: Status; createdAt: string; updatedAt: string;
+}
+export interface LegalPage { title: string; content: string; updatedAt?: string }

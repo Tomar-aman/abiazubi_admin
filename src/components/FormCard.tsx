@@ -4,11 +4,11 @@ import { BRAND, SURFACE } from "@/theme";
 
 type Props = {
   title: string; subtitle?: string; icon?: React.ReactNode; children: React.ReactNode;
-  action?: React.ReactNode; footer?: React.ReactNode; tone?: "teal" | "orange";
+  action?: React.ReactNode; footer?: React.ReactNode; tone?: "teal" | "violet";
 };
 
 export default function FormCard({ title, subtitle, icon, children, action, footer, tone = "teal" }: Props) {
-  const c = tone === "orange" ? BRAND.orange : BRAND.teal;
+  const c = tone === "violet" ? BRAND.violet : BRAND.teal;
   return (
     <Paper sx={{ border: `1px solid ${SURFACE.border}`, boxShadow: SURFACE.shadow, overflow: "hidden", transition: `box-shadow .25s ${SURFACE.ease}`, "&:hover": { boxShadow: SURFACE.shadowHover } }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.6, px: { xs: 2.2, md: 3 }, pt: { xs: 2.2, md: 2.8 }, pb: 2.2 }}>

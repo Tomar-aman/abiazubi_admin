@@ -5,6 +5,7 @@ import { LockOutlined, MailOutlined, Send, CheckCircle, ShieldOutlined, Dns, Key
 import PageHeader from "@/components/PageHeader";
 import FormCard from "@/components/FormCard";
 import PasswordField from "@/components/PasswordField";
+import AppLanguageCard from "@/components/AppLanguageCard";
 import { api, setToken, errMsg } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useNotify } from "@/lib/notify";
@@ -29,7 +30,7 @@ const LEVELS = [
   { label: "Too short", color: "#E5484D" },
   { label: "Weak", color: "#E5484D" },
   { label: "Fair", color: "#F5A524" },
-  { label: "Good", color: "#0096A4" },
+  { label: "Good", color: "#00ABC7" },
   { label: "Strong", color: "#22A06B" },
 ];
 function strength(pw: string) {
@@ -115,7 +116,7 @@ function PasswordCard() {
   };
   return (
     <Box component="form" onSubmit={submit}>
-      <FormCard title={t("Change password")} subtitle={t("Other sessions are signed out after the change.")} icon={<LockOutlined />} tone="orange"
+      <FormCard title={t("Change password")} subtitle={t("Other sessions are signed out after the change.")} icon={<LockOutlined />} tone="violet"
         footer={<>
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.8, color: "text.secondary", flex: 1, minWidth: 180 }}>
             <ShieldOutlined sx={{ fontSize: 17 }} /><Typography sx={{ fontSize: 12.5 }}>{t("Stored encrypted")}</Typography>
@@ -224,6 +225,7 @@ export default function SettingsPage() {
         <PasswordCard />
         {isSuper && <SmtpCard />}
       </Box>
+      {isSuper && <Box sx={{ mt: 3 }}><AppLanguageCard /></Box>}
     </>
   );
 }
