@@ -30,7 +30,7 @@ const LEVELS = [
   { label: "Too short", color: "#E5484D" },
   { label: "Weak", color: "#E5484D" },
   { label: "Fair", color: "#F5A524" },
-  { label: "Good", color: "#00ABC7" },
+  { label: "Good", color: "#0096A4" },
   { label: "Strong", color: "#22A06B" },
 ];
 function strength(pw: string) {
@@ -116,7 +116,7 @@ function PasswordCard() {
   };
   return (
     <Box component="form" onSubmit={submit}>
-      <FormCard title={t("Change password")} subtitle={t("Other sessions are signed out after the change.")} icon={<LockOutlined />} tone="violet"
+      <FormCard title={t("Change password")} subtitle={t("Other sessions are signed out after the change.")} icon={<LockOutlined />} tone="orange"
         footer={<>
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.8, color: "text.secondary", flex: 1, minWidth: 180 }}>
             <ShieldOutlined sx={{ fontSize: 17 }} /><Typography sx={{ fontSize: 12.5 }}>{t("Stored encrypted")}</Typography>
@@ -207,7 +207,7 @@ function SmtpCard() {
         </Box>
 
         <SectionLabel icon={<AlternateEmail />}>{t("Sender")}</SectionLabel>
-        <TextField label={t("Sender name & address")} value={s.from} onChange={e => set("from", e.target.value)} placeholder="UniRegional <no-reply@example.com>" />
+        <TextField label={t("Sender name & address")} value={s.from} onChange={e => set("from", e.target.value)} placeholder="Abi Azubi <no-reply@example.com>" />
       </Box>
     </FormCard>
   );

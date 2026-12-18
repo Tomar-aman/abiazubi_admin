@@ -6,7 +6,7 @@ import "./globals.css";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-poppins", display: "swap" });
 
-export const metadata: Metadata = { title: "UniRegional Admin", description: "UniRegional administration" };
+export const metadata: Metadata = { title: "Abi Azubi Admin", description: "Abi Azubi administration" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

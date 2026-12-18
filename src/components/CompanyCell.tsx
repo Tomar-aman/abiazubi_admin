@@ -5,7 +5,7 @@ import { initials } from "@/lib/format";
 import type { StoredFile } from "@/lib/types";
 
 // a stable, pleasant colour per name, so companies are easy to tell apart
-const PALETTE = [["#00ABC7", "#00707B"], ["#AE599E", "#D96A06"], ["#6366F1", "#4F46E5"], ["#0EA5E9", "#0284C7"], ["#22A06B", "#17804F"], ["#E5487A", "#C7305F"], ["#8B5CF6", "#7C3AED"]];
+const PALETTE = [["#0096A4", "#00707B"], ["#F1841D", "#D96A06"], ["#6366F1", "#4F46E5"], ["#0EA5E9", "#0284C7"], ["#22A06B", "#17804F"], ["#E5487A", "#C7305F"], ["#8B5CF6", "#7C3AED"]];
 const pick = (s: string) => PALETTE[[...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % PALETTE.length];
 
 export default function CompanyCell({ name, logo, sub }: { name: string; logo?: StoredFile | null; sub?: React.ReactNode }) {

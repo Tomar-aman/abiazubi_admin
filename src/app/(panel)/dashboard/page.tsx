@@ -19,8 +19,8 @@ export default function DashboardPage() {
   useEffect(() => { api<DashboardData>("/api/dashboard").then(setD).catch(() => undefined); }, []);
   const c = d?.counts;
   const tiles = [
-    { label: "Companies", value: c?.companies, sub: c && t("{n} active", { n: c.activeCompanies }), icon: <Business />, href: "/companies", color: "#00ABC7" },
-    { label: "Jobs", value: c?.jobs, sub: c && t("{n} active", { n: c.activeJobs }), icon: <Work />, href: "/jobs", color: "#AE599E" },
+    { label: "Companies", value: c?.companies, sub: c && t("{n} active", { n: c.activeCompanies }), icon: <Business />, href: "/companies", color: "#0096A4" },
+    { label: "Jobs", value: c?.jobs, sub: c && t("{n} active", { n: c.activeJobs }), icon: <Work />, href: "/jobs", color: "#F1841D" },
     { label: "Company accounts", value: c?.accounts, icon: <Badge />, href: "/accounts", color: "#805AD5" },
     { label: "Cities", value: c?.cities, icon: <LocationCity />, href: "/cities", color: "#2B6CB0" },
     { label: "Industries", value: c?.industries, icon: <Factory />, href: "/industries", color: "#2F855A" },
@@ -28,7 +28,7 @@ export default function DashboardPage() {
   ];
   return (
     <>
-      <PageHeader title={t("Welcome, {name}", { name: user?.name || "Admin" })} subtitle={t("Overview of UniRegional")}
+      <PageHeader title={t("Welcome, {name}", { name: user?.name || "Admin" })} subtitle={t("Overview of Abi Azubi")}
         actions={<><Button component={Link} href="/accounts?new=1" variant="contained" startIcon={<Add />}>{t("New company account")}</Button></>} />
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(3, 1fr)", xl: "repeat(6, 1fr)" }, gap: 2, mb: 3 }}>
         {tiles.map(x => (

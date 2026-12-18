@@ -36,7 +36,7 @@ export default function LoginPage() {
           <TextField label={t("E-mail")} type="email" value={email} onChange={e => setEmail(e.target.value)} required autoFocus autoComplete="username" />
           <PasswordField label={t("Password")} value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" />
           <Box sx={{ textAlign: "right", mt: "4px !important" }}>
-            <Link href="/forgot-password" style={{ color: "#00ABC7", fontWeight: 600, fontSize: 13 }}>{t("Forgot password?")}</Link>
+            <Link href="/forgot-password" style={{ color: "#0096A4", fontWeight: 600, fontSize: 13 }}>{t("Forgot password?")}</Link>
           </Box>
           <Button type="submit" variant="contained" size="large" disabled={busy}>{t("Log in")}</Button>
         </Stack>

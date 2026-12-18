@@ -22,7 +22,7 @@ function QueryStatus({ q }: { q: ContactQuery }) {
   const { t } = useT();
   const isNew = q.status === "new" && !q.deletedAt;
   const c = q.deletedAt ? { bg: "rgba(229,72,77,0.09)", fg: "#C2373C", dot: "#E5484D" }
-    : isNew ? { bg: `${BRAND.violet}17`, fg: BRAND.violetDark, dot: BRAND.violet } : { bg: "#F1F4F8", fg: "#5B6676", dot: "#A0AAB8" };
+    : isNew ? { bg: `${BRAND.orange}17`, fg: BRAND.orangeDark, dot: BRAND.orange } : { bg: "#F1F4F8", fg: "#5B6676", dot: "#A0AAB8" };
   return (
     <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.8, px: 1.2, py: 0.45, borderRadius: 99, bgcolor: c.bg, color: c.fg, fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap" }}>
       <Box component="span" sx={{ width: 7, height: 7, borderRadius: "50%", bgcolor: c.dot }} />

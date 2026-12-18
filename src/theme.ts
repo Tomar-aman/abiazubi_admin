@@ -1,7 +1,7 @@
 "use client";
 import { alpha, createTheme } from "@mui/material/styles";
 
-export const BRAND = { violet: "#AE599E", violetDark: "#8E3F8C", teal: "#00ABC7", tealDark: "#00788C", tealTint: "#E5F8FB", bg: "#F4F6FA" };
+export const BRAND = { orange: "#F1841D", orangeDark: "#E46F05", teal: "#0096A4", tealDark: "#005C66", tealTint: "#E6F6F7", bg: "#F4F6FA" };
 
 /** Shared surface tokens, so every card looks the same. */
 export const SURFACE = {
@@ -15,7 +15,7 @@ const ring = (c: string) => `0 0 0 4px ${alpha(c, 0.14)}`;
 
 export const theme = createTheme({
   palette: {
-    primary: { main: BRAND.violet, dark: BRAND.violetDark, contrastText: "#fff" },
+    primary: { main: BRAND.orange, dark: BRAND.orangeDark, contrastText: "#fff" },
     secondary: { main: BRAND.teal, dark: BRAND.tealDark, contrastText: "#fff" },
     success: { main: "#22A06B" },
     error: { main: "#E5484D" },
@@ -43,9 +43,9 @@ export const theme = createTheme({
           "&.MuiButton-sizeMedium": { padding: "9px 20px", fontSize: 14 },
           "&.MuiButton-outlined.MuiButton-sizeMedium": { padding: "8px 19px" },
           "&.MuiButton-contained.MuiButton-colorPrimary": {
-          background: `linear-gradient(180deg, #BC6CAD 0%, ${BRAND.violet} 55%, ${BRAND.violetDark} 100%)`,
-          boxShadow: `0 1px 0 rgba(255,255,255,0.25) inset, 0 6px 16px -6px ${alpha(BRAND.violet, 0.7)}`,
-          "&:hover": { transform: "translateY(-1px)", boxShadow: `0 1px 0 rgba(255,255,255,0.25) inset, 0 10px 22px -8px ${alpha(BRAND.violet, 0.8)}` },
+          background: `linear-gradient(180deg, #F6922F 0%, ${BRAND.orange} 55%, ${BRAND.orangeDark} 100%)`,
+          boxShadow: `0 1px 0 rgba(255,255,255,0.25) inset, 0 6px 16px -6px ${alpha(BRAND.orange, 0.7)}`,
+          "&:hover": { transform: "translateY(-1px)", boxShadow: `0 1px 0 rgba(255,255,255,0.25) inset, 0 10px 22px -8px ${alpha(BRAND.orange, 0.8)}` },
           "&:active": { transform: "translateY(0)" },
             "&.Mui-disabled": { background: "#EEF1F5", boxShadow: "none" },
           },
@@ -98,7 +98,7 @@ export const theme = createTheme({
         switchBase: {
           padding: 3, transitionDuration: "250ms",
           "&.Mui-checked": { transform: "translateX(18px)", color: "#fff", "& + .MuiSwitch-track": { opacity: 1, border: 0 } },
-          "&.Mui-checked.MuiSwitch-colorPrimary + .MuiSwitch-track": { backgroundColor: BRAND.violet },
+          "&.Mui-checked.MuiSwitch-colorPrimary + .MuiSwitch-track": { backgroundColor: BRAND.orange },
           "&.Mui-checked.MuiSwitch-colorSecondary + .MuiSwitch-track": { backgroundColor: BRAND.teal },
         },
         thumb: { width: 20, height: 20, boxShadow: "0 2px 4px rgba(16,24,40,0.2)" },

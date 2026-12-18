@@ -70,7 +70,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
 
   const nav = (
     <Box sx={{ height: "100%", display: "flex", flexDirection: "column", background: `linear-gradient(180deg, ${BRAND.tealDark}, #00444C)`, color: "#fff" }}>
-      <Box sx={{ px: 2.5, py: 2.2 }}><Logo onDark height={48} /></Box>
+      <Box sx={{ px: 2.5, py: 2.2 }}><Logo onDark height={42} /></Box>
       <List sx={{ px: 1.5, pt: 1, flex: 1, overflowY: "auto" }}>
         {items.map((it, i) => (
           <Box key={it.href}>
@@ -86,21 +86,21 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
               position: "relative", borderRadius: "12px", mb: 0.5, py: 1.1, color: "rgba(255,255,255,0.72)",
               transition: "all .2s cubic-bezier(.2,.8,.2,1)",
               "& .MuiListItemIcon-root": { transition: "color .2s" },
-              "&::before": { content: '""', position: "absolute", left: -12, top: "22%", bottom: "22%", width: 4, borderRadius: "0 4px 4px 0", bgcolor: BRAND.violet, opacity: 0, transition: "opacity .2s" },
-              "&.Mui-selected, &.Mui-selected:hover": { bgcolor: "rgba(255,255,255,0.12)", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)", "& .MuiListItemIcon-root": { color: BRAND.violet }, "&::before": { opacity: 1 } },
+              "&::before": { content: '""', position: "absolute", left: -12, top: "22%", bottom: "22%", width: 4, borderRadius: "0 4px 4px 0", bgcolor: BRAND.orange, opacity: 0, transition: "opacity .2s" },
+              "&.Mui-selected, &.Mui-selected:hover": { bgcolor: "rgba(255,255,255,0.12)", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)", "& .MuiListItemIcon-root": { color: BRAND.orange }, "&::before": { opacity: 1 } },
               "&:hover": { bgcolor: "rgba(255,255,255,0.06)", color: "#fff" },
             }}
           >
             <ListItemIcon sx={{ minWidth: 38, color: "inherit" }}>{it.icon}</ListItemIcon>
             <ListItemText primary={t(it.label)} slotProps={{ primary: { sx: { fontSize: 14, fontWeight: 600 } } }} />
             {it.href === "/contact-queries" && unread > 0 && (
-              <Box component="span" sx={{ minWidth: 22, height: 22, px: 0.8, borderRadius: 11, bgcolor: BRAND.violet, color: "#fff", fontSize: 11, fontWeight: 700, display: "grid", placeItems: "center" }}>{unread > 99 ? "99+" : unread}</Box>
+              <Box component="span" sx={{ minWidth: 22, height: 22, px: 0.8, borderRadius: 11, bgcolor: BRAND.orange, color: "#fff", fontSize: 11, fontWeight: 700, display: "grid", placeItems: "center" }}>{unread > 99 ? "99+" : unread}</Box>
             )}
           </ListItemButton>
           </Box>
         ))}
       </List>
-      <Typography sx={{ px: 3, py: 2, fontSize: 11, opacity: 0.5 }}>UniRegional Admin</Typography>
+      <Typography sx={{ px: 3, py: 2, fontSize: 11, opacity: 0.5 }}>Abi Azubi Admin</Typography>
     </Box>
   );
 

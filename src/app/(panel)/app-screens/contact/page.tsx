@@ -69,7 +69,7 @@ export default function ContactPageEditor() {
         <FormCard title={t("Page description")} subtitle={t("Shown under the heading.")} icon={<Notes />}>
           <RichText value={v.description} onChange={set("description")} />
         </FormCard>
-        <FormCard title={t("Form text (below the form)")} subtitle={t("Privacy notice next to the consent checkbox. Add the link to your privacy policy here.")} icon={<Gavel />} tone="violet"
+        <FormCard title={t("Form text (below the form)")} subtitle={t("Privacy notice next to the consent checkbox. Add the link to your privacy policy here.")} icon={<Gavel />} tone="orange"
           footer={<>
             <Box sx={{ flex: 1 }} />
             <Button type="submit" variant="contained" disabled={busy} startIcon={busy ? <CircularProgress size={16} color="inherit" /> : <SaveOutlined />}>{t("Update")}</Button>

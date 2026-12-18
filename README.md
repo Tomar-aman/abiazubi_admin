@@ -1,10 +1,10 @@
-# UniRegional – Admin panel
+# Abi Azubi – Admin panel
 
 Admin panel for super admins and company users.
 
 Stack: Next.js 16, React 19, MUI 9, TypeScript. Languages: English (default) and German, switched with the EN/DE toggle.
 
-Backend: https://github.com/Tomar-aman/uniregional_backend
+Backend: https://github.com/Tomar-aman/abiazubi_backend
 
 ## Run
 
