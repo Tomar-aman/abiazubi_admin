@@ -28,6 +28,10 @@ export interface DashboardData {
   recentCompanies: Pick<Company, "_id" | "name" | "status" | "logo" | "createdAt">[];
   recentJobs: { _id: string; title: string; status: Status; createdAt: string; company?: { name: string } }[];
 }
+export interface ScreenTexts {
+  welcomePill: string; startTitle: string; startBody: string; startCardTitle: string; startCardSub: string; startSearchBtn: string;
+  companiesHeadTitle: string; companiesHeadSub: string; jobsHeadTitle: string; jobsHeadSub: string; favoritesTitle: string; favoritesSub: string;
+}
 export interface ContactPageSettings { heading: string; description: string; boxTitle: string; phone: string; timing: string; email: string; formText: string }
 export interface ContactQuery {
   _id: string; company: string; email: string; phone: string; description: string; consent: boolean; status: "new" | "read";

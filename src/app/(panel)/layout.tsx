@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AppBar, Avatar, Box, CircularProgress, Divider, Drawer, IconButton, List, ListItemButton, ListItemIcon, ListItemText, Menu, MenuItem, Toolbar, Typography, useMediaQuery } from "@mui/material";
-import { Dashboard, Badge, Business, Work, Label, Factory, LocationCity, AdminPanelSettings, Settings, Menu as MenuIcon, Logout, Storefront, ContactPhone, MarkEmailUnread, Sell, Gavel } from "@mui/icons-material";
+import { Dashboard, Badge, Business, Work, Label, Factory, LocationCity, AdminPanelSettings, Settings, Menu as MenuIcon, Logout, Storefront, ContactPhone, MarkEmailUnread, Sell, Gavel, TextFields } from "@mui/icons-material";
 import Logo from "@/components/Logo";
 import LangToggle from "@/components/LangToggle";
 import { useAuth } from "@/lib/auth";
@@ -23,7 +23,8 @@ const SUPER: Item[] = [
   { href: "/job-types", label: "Job types", icon: <Label /> },
   { href: "/industries", label: "Industries", icon: <Factory /> },
   { href: "/cities", label: "Cities", icon: <LocationCity /> },
-  // texts of the app screens under "Mehr" – super admin only
+  // texts of the app screens – super admin only
+  { href: "/app-screens/texts", label: "Screen texts", icon: <TextFields />, section: "App screens" },
   { href: "/app-screens/contact", label: "Contact page", icon: <ContactPhone />, section: "App screens" },
   { href: "/app-screens/pricing", label: "Pricing", icon: <Sell />, section: "App screens" },
   { href: "/app-screens/legal", label: "Legal pages", icon: <Gavel />, section: "App screens" },
