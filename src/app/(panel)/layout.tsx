@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AppBar, Avatar, Box, CircularProgress, Divider, Drawer, IconButton, List, ListItemButton, ListItemIcon, ListItemText, Menu, MenuItem, Toolbar, Typography, useMediaQuery } from "@mui/material";
-import { Dashboard, Badge, Business, Work, Label, Factory, LocationCity, AdminPanelSettings, Settings, Menu as MenuIcon, Logout, Storefront, ContactPhone, MarkEmailUnread, Sell, Gavel, TextFields } from "@mui/icons-material";
+import { Dashboard, Badge, Business, Work, Label, Factory, LocationCity, AdminPanelSettings, Settings, Menu as MenuIcon, Logout, Storefront, ContactPhone, MarkEmailUnread, Sell, Gavel, TextFields, Info } from "@mui/icons-material";
 import Logo from "@/components/Logo";
 import LangToggle from "@/components/LangToggle";
 import { useAuth } from "@/lib/auth";
@@ -27,7 +27,8 @@ const SUPER: Item[] = [
   { href: "/app-screens/texts", label: "Screen texts", icon: <TextFields />, section: "App screens" },
   { href: "/app-screens/contact", label: "Contact page", icon: <ContactPhone />, section: "App screens" },
   { href: "/app-screens/pricing", label: "Pricing", icon: <Sell />, section: "App screens" },
-  { href: "/app-screens/legal", label: "Legal pages", icon: <Gavel />, section: "App screens" },
+  { href: "/app-screens/legal", label: "Privacy & terms", icon: <Gavel />, section: "App screens" },
+  { href: "/app-screens/imprint", label: "Imprint", icon: <Info />, section: "App screens" },
   { href: "/contact-queries", label: "Queries", icon: <MarkEmailUnread />, section: "System" },
   { href: "/admins", label: "Admins", icon: <AdminPanelSettings />, section: "System" },
   { href: "/settings", label: "Settings", icon: <Settings />, section: "System" },

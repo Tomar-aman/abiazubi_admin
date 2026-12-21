@@ -335,6 +335,8 @@ export const de: Record<string, string> = {
   "At most 30 features": "Höchstens 30 Leistungen",
   "Privacy & terms": "Datenschutz & AGB",
   "Imprint": "Impressum",
+  "Privacy policy and terms shown in the app.": "Datenschutz und AGB in der App.",
+  "Imprint (Impressum) shown in the app under “More”.": "Impressum, wird in der App unter „Mehr“ angezeigt.",
   "Shown in the app under “More”.": "Wird in der App unter „Mehr“ angezeigt.",
   "Last updated": "Zuletzt aktualisiert",
   "Not saved yet": "Noch nicht gespeichert",
